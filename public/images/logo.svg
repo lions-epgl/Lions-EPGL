@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 64" fill="none">
+  <rect x="2" y="6" width="52" height="52" rx="12" fill="#0F6B3A"/>
+  <path d="M18 44V20h8v17h12v7H18z" fill="#ffffff"/>
+  <path d="M36 14l-7 13h6l-4 13 11-16h-6l4-10z" fill="#DC2626"/>
+  <text x="66" y="30" font-family="Arial,sans-serif" font-weight="800" font-size="18" fill="#0F3D24">LIONS</text>
+  <text x="66" y="47" font-family="Arial,sans-serif" font-weight="700" font-size="10.5" letter-spacing="0.7" fill="#DC2626">ELEVATOR &amp; POWER GEN. LTD.</text>
+</svg>

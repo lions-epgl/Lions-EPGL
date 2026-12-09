@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 640" fill="none">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1440" y2="640" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#062E19"/><stop offset="100%" stop-color="#0F6B3A"/>
+  </linearGradient></defs>
+  <rect width="1440" height="640" fill="url(#g)"/>
+  <g opacity="0.12" stroke="#ffffff" stroke-width="1">
+    <path d="M0 160h1440M0 320h1440M0 480h1440M240 0v640M480 0v640M720 0v640M960 0v640M1200 0v640"/>
+  </g>
+  <circle cx="1140" cy="320" r="220" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="1140" cy="320" r="150" fill="#DC2626" fill-opacity="0.16"/>
+  <g transform="translate(1010,190)" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="45" y="20" width="170" height="220" rx="12" fill="#0F6B3A" fill-opacity="0.4"/><line x1="130" y1="20" x2="130" y2="240"/><path d="M90 100l40-35 40 35M90 160l40 35 40-35" stroke="#DC2626" stroke-width="7"/></g>
+  <text x="90" y="560" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#86EFAC" opacity="0.85">MRL PASSENGER &amp; CARGO LIFT SYSTEMS</text>
+  <text x="90" y="595" font-family="Arial,sans-serif" font-weight="600" font-size="14" fill="#ffffff" opacity="0.5">LIONS ELEVATOR &amp; POWER GENERATION</text>
+</svg>

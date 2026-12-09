@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 640" fill="none">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1440" y2="640" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#052E16"/><stop offset="100%" stop-color="#0A4F2B"/>
+  </linearGradient></defs>
+  <rect width="1440" height="640" fill="url(#g)"/>
+  <g opacity="0.12" stroke="#ffffff" stroke-width="1">
+    <path d="M0 160h1440M0 320h1440M0 480h1440M240 0v640M480 0v640M720 0v640M960 0v640M1200 0v640"/>
+  </g>
+  <circle cx="1140" cy="320" r="220" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="1140" cy="320" r="150" fill="#DC2626" fill-opacity="0.16"/>
+  <g transform="translate(1010,190)" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="50" width="200" height="160" rx="12" fill="#0F6B3A" fill-opacity="0.4"/><path d="M145 75l-40 60h40l-20 55 55-70h-42l25-45z" fill="#DC2626" stroke="#ffffff" stroke-width="3"/></g>
+  <text x="90" y="560" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#86EFAC" opacity="0.85">11KV/33KV SUBSTATIONS &amp; POWER GENERATORS</text>
+  <text x="90" y="595" font-family="Arial,sans-serif" font-weight="600" font-size="14" fill="#ffffff" opacity="0.5">LIONS ELEVATOR &amp; POWER GENERATION</text>
+</svg>
