@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  serverExternalPackages: ["mongoose", "mongodb-memory-server", "sanitize-html"],
+  serverExternalPackages: ["mongoose", "mongodb-memory-server"],
   images: {
     dangerouslyAllowSVG: true,
     remotePatterns: [
