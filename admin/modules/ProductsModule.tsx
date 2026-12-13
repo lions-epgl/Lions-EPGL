@@ -1,14 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Edit2,
   Eye,
+  FileText,
   FolderPlus,
   Plus,
   Search,
   Star,
   Trash2,
+  UploadCloud,
   X,
 } from "lucide-react";
 import { apiRequest } from "@/admin/services/apiClient";
@@ -128,6 +130,16 @@ export function ProductsModule() {
   const [editingProd, setEditingProd] = useState<ProductDTO | null>(null);
   const [prodForm, setProdForm] = useState<ProductFormState>(EMPTY_PRODUCT);
   const [prodError, setProdError] = useState("");
+
+  // Import Catalog (PDF) modal
+  const [catalogModalOpen, setCatalogModalOpen] = useState(false);
+  const [catalogUrl, setCatalogUrl] = useState("");
+  const [catalogName, setCatalogName] = useState("");
+  const [selectedCatalogFile, setSelectedCatalogFile] = useState<File | null>(null);
+  const [catalogUploading, setCatalogUploading] = useState(false);
+  const [catalogError, setCatalogError] = useState("");
+  const [catalogMessage, setCatalogMessage] = useState("");
+  const catalogInputRef = useRef<HTMLInputElement>(null);
   const [saving, setSaving] = useState(false);
 
   // Preview & Delete product
@@ -175,6 +187,18 @@ export function ProductsModule() {
     }
   }, [activeTab, sort, page, search]);
 
+  const loadCatalog = useCallback(async () => {
+    try {
+      const res = await apiRequest<{ catalogPdfUrl: string; catalogPdfName: string }>(
+        "/api/admin/catalog"
+      );
+      setCatalogUrl(res.catalogPdfUrl || "");
+      setCatalogName(res.catalogPdfName || "");
+    } catch {
+      // Ignore initial catalog fetch error
+    }
+  }, []);
+
   useEffect(() => {
     void Promise.resolve().then(() => loadCategories());
   }, [loadCategories]);
@@ -182,6 +206,61 @@ export function ProductsModule() {
   useEffect(() => {
     void Promise.resolve().then(() => loadProducts());
   }, [loadProducts]);
+
+  useEffect(() => {
+    void Promise.resolve().then(() => loadCatalog());
+  }, [loadCatalog]);
+
+  function handleCatalogFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setCatalogError("");
+    setCatalogMessage("");
+    setSelectedCatalogFile(file);
+    if (catalogInputRef.current) catalogInputRef.current.value = "";
+  }
+
+  async function handleCatalogSave() {
+    if (!selectedCatalogFile) {
+      setCatalogError("Please choose a PDF file first.");
+      return;
+    }
+    setCatalogError("");
+    setCatalogMessage("");
+    setCatalogUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", selectedCatalogFile);
+      const res = await apiRequest<{ catalogPdfUrl: string; catalogPdfName: string }>(
+        "/api/admin/catalog",
+        { method: "POST", body: formData }
+      );
+      setCatalogUrl(res.catalogPdfUrl);
+      setCatalogName(res.catalogPdfName);
+      setSelectedCatalogFile(null);
+      setCatalogModalOpen(false);
+    } catch (err) {
+      setCatalogError(err instanceof Error ? err.message : "Failed to save PDF");
+    } finally {
+      setCatalogUploading(false);
+    }
+  }
+
+  async function handleCatalogDelete() {
+    setCatalogError("");
+    setCatalogMessage("");
+    setCatalogUploading(true);
+    try {
+      await apiRequest("/api/admin/catalog", { method: "DELETE" });
+      setCatalogUrl("");
+      setCatalogName("");
+      setCatalogMessage("Product catalog removed.");
+    } catch (err) {
+      setCatalogError(err instanceof Error ? err.message : "Failed to remove catalog");
+    } finally {
+      setCatalogUploading(false);
+    }
+  }
 
   const totalCountAll = categories.reduce(
     (sum, c) => sum + (c.productCount ?? 0),
@@ -439,6 +518,19 @@ export function ProductsModule() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              setCatalogError("");
+              setCatalogMessage("");
+              setSelectedCatalogFile(null);
+              setCatalogModalOpen(true);
+            }}
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            <UploadCloud className="h-4 w-4 text-emerald-700" />
+            Import Catalog
+          </button>
           <button
             type="button"
             onClick={openAddCategory}
@@ -1601,6 +1693,119 @@ export function ProductsModule() {
           </div>
         )}
       </ConfirmDialog>
+
+      {/* Import Catalog PDF Modal */}
+      <Modal
+        open={catalogModalOpen}
+        onClose={() => {
+          setSelectedCatalogFile(null);
+          setCatalogModalOpen(false);
+        }}
+        title="Import Product Catalog (PDF)"
+        subtitle="Select a PDF catalog and click Save Catalog to publish it on the Products page."
+        size="md"
+      >
+        <div className="space-y-4">
+          {catalogMessage && (
+            <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-medium text-emerald-800">
+              {catalogMessage}
+            </div>
+          )}
+          {catalogError && (
+            <div className="rounded-xl bg-red-50 border border-red-200 p-3 text-xs font-medium text-red-700">
+              {catalogError}
+            </div>
+          )}
+
+          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-center space-y-3">
+            <FileText className="mx-auto h-9 w-9 text-emerald-700" />
+            {selectedCatalogFile ? (
+              <div className="space-y-1">
+                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
+                  Selected PDF (Ready to Save)
+                </p>
+                <p className="text-sm font-bold text-slate-900 break-all">
+                  {selectedCatalogFile.name}
+                </p>
+              </div>
+            ) : catalogUrl ? (
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-slate-900 break-all">
+                  {catalogName || "Product Catalog.pdf"}
+                </p>
+                <a
+                  href="/api/public/catalog/download"
+                  className="inline-block text-xs font-semibold text-emerald-700 hover:underline"
+                >
+                  Download Current PDF &rarr;
+                </a>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500">
+                No product catalog PDF uploaded yet (max 15MB).
+              </p>
+            )}
+
+            <input
+              ref={catalogInputRef}
+              type="file"
+              accept="application/pdf,.pdf"
+              onChange={handleCatalogFileSelect}
+              className="hidden"
+            />
+
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button
+                type="button"
+                disabled={catalogUploading}
+                onClick={() => catalogInputRef.current?.click()}
+                className="inline-flex items-center gap-2 rounded-xl border border-emerald-700 bg-white px-4 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 disabled:opacity-60"
+              >
+                <UploadCloud className="h-4 w-4" />
+                {selectedCatalogFile
+                  ? "Change PDF"
+                  : catalogUrl
+                  ? "Choose New PDF"
+                  : "Choose Catalog PDF"}
+              </button>
+
+              {catalogUrl && !selectedCatalogFile && (
+                <button
+                  type="button"
+                  disabled={catalogUploading}
+                  onClick={handleCatalogDelete}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-white px-3.5 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-60"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Remove
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <button
+              type="button"
+              disabled={catalogUploading}
+              onClick={() => {
+                setSelectedCatalogFile(null);
+                setCatalogModalOpen(false);
+              }}
+              className="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={catalogUploading || !selectedCatalogFile}
+              onClick={handleCatalogSave}
+              className="px-4 py-2 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg disabled:opacity-50"
+            >
+              {catalogUploading ? "Saving..." : "Save Catalog"}
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

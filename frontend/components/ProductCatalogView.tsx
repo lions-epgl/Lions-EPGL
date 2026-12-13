@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { Download, Search } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import type { ProductCategoryDTO, ProductDTO } from "@/types";
 
@@ -18,6 +18,7 @@ interface ProductCatalogViewProps {
   initialSort?: string;
   initialMinPrice?: string;
   initialMaxPrice?: string;
+  catalogAvailable?: boolean;
 }
 
 export function ProductCatalogView({
@@ -31,6 +32,7 @@ export function ProductCatalogView({
   initialSort = "order",
   initialMinPrice = "",
   initialMaxPrice = "",
+  catalogAvailable = false,
 }: ProductCatalogViewProps) {
   const router = useRouter();
   const [search, setSearch] = useState(initialSearch);
@@ -212,6 +214,19 @@ export function ProductCatalogView({
           >
             Next
           </button>
+        </div>
+      )}
+
+      {/* Download Catalog Button */}
+      {catalogAvailable && (
+        <div className="pt-4 flex justify-center">
+          <a
+            href="/api/public/catalog/download"
+            className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 transition-colors"
+          >
+            <Download className="h-4 w-4" />
+            <span>Download Catalog</span>
+          </a>
         </div>
       )}
     </div>

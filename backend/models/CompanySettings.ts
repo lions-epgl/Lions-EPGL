@@ -8,6 +8,9 @@ export interface ICompanySettings extends Document {
   logoPublicId?: string;
   faviconUrl?: string;
   faviconPublicId?: string;
+  catalogPdfUrl?: string;
+  catalogPdfPublicId?: string;
+  catalogPdfName?: string;
   address: string;
   phoneNumbers: string[];
   emails: string[];
@@ -46,6 +49,9 @@ const CompanySettingsSchema = new Schema<ICompanySettings>(
     logoPublicId: { type: String },
     faviconUrl: { type: String, default: "/favicon.ico" },
     faviconPublicId: { type: String },
+    catalogPdfUrl: { type: String, default: "" },
+    catalogPdfPublicId: { type: String, default: "" },
+    catalogPdfName: { type: String, default: "" },
     address: {
       type: String,
       default: "Dhaka, Bangladesh",

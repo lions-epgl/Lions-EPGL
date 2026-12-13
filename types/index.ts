@@ -219,6 +219,9 @@ export interface CompanySettingsDTO {
   logoPublicId?: string;
   faviconUrl?: string;
   faviconPublicId?: string;
+  catalogPdfUrl?: string;
+  catalogPdfPublicId?: string;
+  catalogPdfName?: string;
   address: string;
   phoneNumbers: string[];
   emails: string[];

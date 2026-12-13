@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   getActiveCategories,
   getPublicProducts,
+  getPublicSettings,
 } from "@/backend/services/publicDataService";
 import { ProductCatalogView } from "@/frontend/components/ProductCatalogView";
 import { PageBanner } from "@/frontend/components/PageBanner";
@@ -28,7 +29,7 @@ export default async function AllProductsPage({
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page || 1));
 
-  const [categories, result] = await Promise.all([
+  const [categories, result, settings] = await Promise.all([
     getActiveCategories(),
     getPublicProducts({
       search: sp.search,
@@ -38,6 +39,7 @@ export default async function AllProductsPage({
       page,
       limit: 12,
     }),
+    getPublicSettings(),
   ]);
 
   return (
@@ -59,6 +61,7 @@ export default async function AllProductsPage({
           initialSort={sp.sort}
           initialMinPrice={sp.minPrice}
           initialMaxPrice={sp.maxPrice}
+          catalogAvailable={Boolean(settings.catalogPdfUrl)}
         />
       </section>
     </div>

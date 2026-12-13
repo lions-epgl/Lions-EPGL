@@ -14,3 +14,4 @@ export { ContactInquiry } from "./ContactInquiry";
 export { Faq } from "./Faq";
 export { ActivityLog } from "./ActivityLog";
 export { PasswordResetToken } from "./PasswordResetToken";
+export { CatalogFile } from "./CatalogFile";
