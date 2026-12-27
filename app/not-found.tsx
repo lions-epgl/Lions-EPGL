@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4">
       <div className="text-center max-w-md">
         <div className="mb-6">
-          <span className="text-8xl font-black text-[#0F6B3A]">404</span>
+          <span className="text-8xl font-black text-[#013F57]">404</span>
         </div>
         <h1 className="text-2xl font-bold text-gray-900 mb-3">Page Not Found</h1>
         <p className="text-gray-500 mb-8">
@@ -14,7 +14,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
             href="/"
-            className="inline-flex items-center justify-center px-6 py-3 bg-[#0F6B3A] text-white rounded-lg font-semibold hover:bg-[#094826] transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 bg-[#013F57] text-white rounded-lg font-semibold hover:bg-[#012a3a] transition-colors"
           >
             Go Home
           </Link>

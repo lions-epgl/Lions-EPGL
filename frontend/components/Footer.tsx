@@ -18,7 +18,7 @@ export function Footer({
   const whatsappClean = settings.whatsappNumber?.replace(/[^\d]/g, "");
 
   return (
-    <footer className="bg-[#062413] text-slate-200 border-t-4 border-red-600">
+    <footer className="bg-[#012433] text-slate-200 border-t-4 border-red-600">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {/* Company Info */}
@@ -172,10 +172,21 @@ export function Footer({
         </div>
       </div>
 
-      <div className="border-t border-emerald-900/70 bg-[#041a0d]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <p>
+      <div className="border-t border-emerald-900/70 bg-[#011c27]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+          <p className="text-center md:text-left">
             &copy; {year} {settings.companyName}. All rights reserved.
+          </p>
+          <p className="text-center">
+            Designed &amp; Developed by{" "}
+            <a
+              href="https://www.codelimes.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-300 hover:text-white font-semibold transition-colors"
+            >
+              www.codelimes.com
+            </a>
           </p>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-white">

@@ -21,7 +21,7 @@ export function HeroBannerSlider({ banners }: { banners: BannerDTO[] }) {
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#062E19] text-white"
+      className="relative w-full overflow-hidden bg-[#013F57] text-white"
       aria-label="Featured solutions banner"
     >
       <div className="relative min-h-[420px] sm:min-h-[500px] lg:min-h-[560px] flex items-center">

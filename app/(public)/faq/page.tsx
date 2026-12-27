@@ -27,7 +27,7 @@ export default async function FaqPage() {
       <section className="py-10 sm:py-14 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <FaqAccordion faqs={faqs} />
 
-        <div className="rounded-2xl bg-[#062E19] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="rounded-2xl bg-[#013F57] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h3 className="text-lg font-bold">Still have questions?</h3>
             <p className="text-xs sm:text-sm text-emerald-100">

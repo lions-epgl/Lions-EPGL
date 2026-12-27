@@ -3,9 +3,9 @@
 :root {
   --background: #ffffff;
   --foreground: #0f1f17;
-  --brand-green: #0f6b3a;
-  --brand-green-dark: #094826;
-  --brand-green-light: #e9f5ee;
+  --brand-green: #013F57;
+  --brand-green-dark: #012a3a;
+  --brand-green-light: #f0f8fb;
   --brand-red: #dc2626;
   --brand-red-dark: #b91c1c;
 }
@@ -16,6 +16,17 @@
   --color-primary: var(--brand-green);
   --color-primary-dark: var(--brand-green-dark);
   --color-accent: var(--brand-red);
+  --color-emerald-50: #f0f8fb;
+  --color-emerald-100: #d9eef5;
+  --color-emerald-200: #b3dce9;
+  --color-emerald-300: #7cc0d8;
+  --color-emerald-400: #3d9ec0;
+  --color-emerald-500: #167da3;
+  --color-emerald-600: #045c7d;
+  --color-emerald-700: #013F57;
+  --color-emerald-800: #013549;
+  --color-emerald-900: #012a3a;
+  --color-emerald-950: #011c27;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
@@ -57,13 +68,22 @@ body {
   animation-play-state: paused;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Rich text content typography */
 .rich-content h1 {
   font-size: 1.875rem;
   font-weight: 700;
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
-  color: #0f291c;
+  color: #012a3a;
 }
 
 .rich-content h2 {
@@ -71,7 +91,7 @@ body {
   font-weight: 700;
   margin-top: 1.35rem;
   margin-bottom: 0.65rem;
-  color: #0f291c;
+  color: #012a3a;
 }
 
 .rich-content h3 {
@@ -79,7 +99,7 @@ body {
   font-weight: 600;
   margin-top: 1.15rem;
   margin-bottom: 0.5rem;
-  color: #134e2f;
+  color: #013F57;
 }
 
 .rich-content p {
@@ -107,7 +127,7 @@ body {
 }
 
 .rich-content a {
-  color: #0f6b3a;
+  color: #013F57;
   text-decoration: underline;
   font-weight: 500;
 }

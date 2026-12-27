@@ -46,7 +46,7 @@ export function AnnouncementBar({ items }: { items: AnnouncementDTO[] }) {
   };
 
   return (
-    <div className="w-full bg-[#094826] text-white border-b border-emerald-900 overflow-hidden marquee-container">
+    <div className="w-full bg-[#013F57] text-white border-b border-emerald-900 overflow-hidden marquee-container">
       <div className="py-2 flex items-center">
         <div className="animate-marquee-rtl items-center gap-8 whitespace-nowrap">
           <div className="flex items-center gap-8 px-4">

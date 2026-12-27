@@ -12,7 +12,7 @@ export function PageBanner({
   imageUrl,
 }: PageBannerProps) {
   return (
-    <section className="relative w-full overflow-hidden bg-[#062E19] text-white">
+    <section className="relative w-full overflow-hidden bg-[#013F57] text-white">
       {/* Background image or architectural diagonal split */}
       {imageUrl ? (
         <>
@@ -24,7 +24,7 @@ export function PageBanner({
           />
           <div className="absolute inset-0 bg-black/50 md:hidden" />
           <div
-            className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#041d10]/85 via-[#062E19]/70 to-[#062E19]/40"
+            className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#011c27]/85 via-[#013F57]/70 to-[#013F57]/40"
             style={{ clipPath: "polygon(0 0, 62% 0, 50% 100%, 0 100%)" }}
           />
         </>
@@ -36,10 +36,10 @@ export function PageBanner({
           <div className="hidden md:block absolute -right-20 -top-20 h-80 w-80 rounded-full bg-emerald-400/15 blur-3xl" />
           {/* Dark emerald left-side diagonal panel */}
           <div
-            className="hidden md:block absolute inset-0 bg-gradient-to-br from-[#041f11] via-[#062E19] to-[#083b21]"
+            className="hidden md:block absolute inset-0 bg-gradient-to-br from-[#012433] via-[#013F57] to-[#015270]"
             style={{ clipPath: "polygon(0 0, 62% 0, 50% 100%, 0 100%)" }}
           />
-          <div className="md:hidden absolute inset-0 bg-[#062E19]/90" />
+          <div className="md:hidden absolute inset-0 bg-[#013F57]/90" />
         </>
       )}
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { ScrollSlideIn } from "@/frontend/components/ScrollSlideIn";
 import type { CompanyProfileDTO, TeamMemberDTO } from "@/types";
@@ -14,11 +14,74 @@ export function AboutHomeSection({
   team: TeamMemberDTO[];
 }) {
   const sliderRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const el = sliderRef.current;
+    if (!el || team.length === 0) return;
+
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    let rafId = 0;
+    let carry = 0;
+
+    const tick = () => {
+      if (!pausedRef.current && el.scrollWidth > el.clientWidth) {
+        const half = el.scrollWidth / 2;
+        carry += 0.6;
+        if (carry >= 1) {
+          const step = Math.floor(carry);
+          carry -= step;
+          el.scrollLeft += step;
+        }
+        if (el.scrollLeft >= half) {
+          el.scrollLeft -= half;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
+  }, [team.length]);
+
+  function pauseTemporarily(ms = 900) {
+    pausedRef.current = true;
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      pausedRef.current = false;
+    }, ms);
+  }
+
+  function handleSliderScroll() {
+    const el = sliderRef.current;
+    if (!el) return;
+    const half = el.scrollWidth / 2;
+    if (half <= 0) return;
+    if (el.scrollLeft >= half) {
+      el.scrollLeft -= half;
+    }
+  }
 
   function scrollTeam(direction: "left" | "right") {
-    if (!sliderRef.current) return;
-    const delta = direction === "left" ? -280 : 280;
-    sliderRef.current.scrollBy({ left: delta, behavior: "smooth" });
+    const el = sliderRef.current;
+    if (!el) return;
+    pauseTemporarily(900);
+    const half = el.scrollWidth / 2;
+    if (direction === "left" && el.scrollLeft <= 240 && half > 0) {
+      el.scrollLeft += half;
+    }
+    const delta = direction === "left" ? -240 : 240;
+    el.scrollBy({ left: delta, behavior: "smooth" });
   }
 
   return (
@@ -77,37 +140,50 @@ export function AboutHomeSection({
                   Dedicated specialists powering safe mobility and clean energy.
                 </p>
               </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => scrollTeam("left")}
-                  aria-label="Scroll team left"
-                  className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollTeam("right")}
-                  aria-label="Scroll team right"
-                  className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-                <Link
-                  href="/team"
-                  className="ml-2 text-xs font-bold text-emerald-700 hover:underline"
-                >
-                  View Full Team &rarr;
-                </Link>
-              </div>
+              <Link
+                href="/team"
+                className="text-xs font-bold text-emerald-700 hover:underline shrink-0"
+              >
+                View Full Team &rarr;
+              </Link>
             </div>
 
             <div
-              ref={sliderRef}
-              className="overflow-hidden marquee-container rounded-2xl bg-slate-50 border border-slate-200/80 py-5"
+              className="relative rounded-2xl bg-slate-50 border border-slate-200/80 py-5 px-2 sm:px-4"
+              onMouseEnter={() => {
+                pausedRef.current = true;
+              }}
+              onMouseLeave={() => {
+                pausedRef.current = false;
+              }}
             >
-              <div className="animate-marquee-rtl-slow gap-4 px-2">
+              <button
+                type="button"
+                onClick={() => scrollTeam("left")}
+                aria-label="Scroll team left"
+                className="absolute left-2 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-700 shadow-md hover:bg-emerald-700 hover:text-white hover:border-emerald-700 transition-colors"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollTeam("right")}
+                aria-label="Scroll team right"
+                className="absolute right-2 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-700 shadow-md hover:bg-emerald-700 hover:text-white hover:border-emerald-700 transition-colors"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+
+              <div
+                ref={sliderRef}
+                onScroll={handleSliderScroll}
+                onTouchStart={() => {
+                  pausedRef.current = true;
+                }}
+                onTouchEnd={() => pauseTemporarily(1000)}
+                className="flex gap-4 overflow-x-auto no-scrollbar touch-pan-x px-8 sm:px-10"
+              >
                 {[...team, ...team].map((member, idx) => (
                   <div
                     key={`${member._id}-${idx}`}
